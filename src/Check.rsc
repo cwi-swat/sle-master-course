@@ -68,7 +68,8 @@ default set[Message] check(Expr _, TEnv env) = {};
 set[Message] check(e:(Expr)`<Id x>`, TEnv env) = {error("undefined question", x.src)}
     when "<x>" notin env<0>;
 
-set[Message] check((Expr)`(<Expr e>)`, TEnv env) = check(e, env);
+// comment out when (exp) syntax is defined
+//set[Message] check((Expr)`(<Expr e>)`, TEnv env) = check(e, env);
 
 
 void printTEnv(TEnv tenv) {

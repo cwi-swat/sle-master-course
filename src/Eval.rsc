@@ -24,10 +24,10 @@ alias VEnv = map[str name, Value \value];
 // Modeling user input
 data Input = user(str question, Value \value);
   
-
-Value type2default((Type)`integer`) = vint(0);
-Value type2default((Type)`string`) = vstr("");
-Value type2default((Type)`boolean`) = vbool(false);
+// comment out when types are defined in the syntax
+// Value type2default((Type)`integer`) = vint(0);
+// Value type2default((Type)`string`) = vstr("");
+// Value type2default((Type)`boolean`) = vbool(false);
 
 
 // produce an environment which for each question has a default value
