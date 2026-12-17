@@ -1,4 +1,4 @@
-module util::TestQLParse
+module util::TestQLIDE
 
 import util::TestQL;
 import ParseTree;
@@ -10,6 +10,14 @@ import util::IDEServices;
 import IO;
 import ValueIO;
 import vis::Charts;
+
+set[LanguageService] testLanguageContributor() = {
+    parsing(parseTestQL()),
+    documentSymbol(testOutliner),
+    codeLens(testLenses),
+    execution(testCommands)
+};
+
 
 
 Tree (str input, loc origin) parseTestQL() = parser(#start[Tests]);
@@ -60,3 +68,18 @@ list[DocumentSymbol] testOutliner(start[Tests] input)
   = [symbol("<s.title>"[1..-1], \module(), input.src,
         children=[ symbol("<t.name>"[1..-1], \class(), t.src) | Test t <- s.tests ])
         | Section s <- input.top.sections ];
+
+void main() {
+    PathConfig pcfg = getProjectPathConfig(|project://sle-master-course|, mode=interpreter_external());
+    registerLanguage(
+        language(
+            pcfg,
+            "TestQL",
+            {"testql"},
+            "IDE",
+            "testLanguageContributor"
+        )
+    );
+}
+
+

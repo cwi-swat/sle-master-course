@@ -21,9 +21,6 @@ import App;
 import Message;
 import ParseTree;
 
-// due to a parser bug, the Test language is currently disabled :(
-//import util::TestQLParse;
-
 
 set[LanguageService] myLanguageContributor() = {
     parsing(parser(#start[Form])),
@@ -36,13 +33,6 @@ set[LanguageService] myLanguageContributor() = {
         , providesImplementations = false)
 };
 
-
-// set[LanguageService] testLanguageContributor() = {
-//     parsing(parseTestQL()),
-//     documentSymbol(testOutliner),
-//     codeLens(testLenses),
-//     execution(testCommands)
-// };
 
 
 Summary myAnalysis(loc origin, start[Form] input) {
@@ -87,15 +77,6 @@ void main() {
             "myLanguageContributor"
         )
     );
-    // registerLanguage(
-    //     language(
-    //         pcfg,
-    //         "TestQL",
-    //         {"testql"},
-    //         "IDE",
-    //         "testLanguageContributor"
-    //     )
-    // );
 }
 
 
